@@ -17,11 +17,50 @@
   </head>
   <body>
     <h1>SkillElev</h1>
-<h2>Question 1</h2>
-<p>Question content</p>
-<mdui-text-field autosize label="Enter answer here" style="padding-bottom:8px"></mdui-text-field>
-<mdui-button>Back</mdui-button>
-<mdui-button>Mark</mdui-button>
-<mdui-button>Next</mdui-button>
+<h2 id="qnum">Question 1</h2>
+<p id="question">Question content</p>
+<mdui-text-field autosize label="Enter answer here" style="padding-bottom:8px" class="textfield"></mdui-text-field>
+<mdui-button variant=>Back</mdui-button>
+<mdui-snackbar class="example-snackbar">
+Question marked!</mdui-snackbar>
+<mdui-button variant=tonal>Mark</mdui-button>
+<mdui-button variant=filled disabled>Next</mdui-button>
+<mdui-snackbar class="example-snackbar2">
+Answer incorrect. Please try again!</mdui-snackbar>
+<script type="module">
+var answer = "";
+async function fetchJson() {
+	const url = "https://raw.githubusercontent.com/jpb896/MaterialLearn/refs/heads/main/questions.json";
+// Source - https://stackoverflow.com/a
+// Posted by Bergi, modified by community. See post 'Timeline' for change history
+// Retrieved 2025-11-20, License - CC BY-SA 4.0
+
+	const response = await fetch(url);
+	const data = await response.json();
+	console.log(response.status, data);
+	document.getElementById("qnum").innerHTML = "Question " + data.questions[0].qnum;
+	document.getElementById("question").innerHTML = data.questions[0].question;
+	answer = data.questions[0].answer;
+}
+
+fetchJson();
+const sb = document.querySelector(".example-snackbar");
+const sb2 = document.querySelector(".example-snackbar2");
+const textfield = document.querySelector(".textfield");
+  const openButton = sb.nextElementSibling;
+const nextButton = openButton.nextElementSibling;
+function mark() {
+if (answer == textfield.value) {
+    sb.open = true;
+    nextButton.disabled = false;
+} else {
+    sb2.open = true;
+    setTimeout(() => {
+sb.open = true;
+}, 2000);
+}
+}
+  openButton.addEventListener("click", () => mark());
+</script>
   </body>
 </html>

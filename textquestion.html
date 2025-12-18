@@ -70,6 +70,8 @@ sb.open = true;
 }
 function next() {
     question = question + 1;
+    textfield.value = "";
+    nextButton.disabled = true;
     fetchJson(question);
 }
   openButton.addEventListener("click", () => mark());

@@ -28,8 +28,9 @@ Question marked!</mdui-snackbar>
 <mdui-snackbar class="example-snackbar2">
 Answer incorrect. Please try again!</mdui-snackbar>
 <script type="module">
+var question = 0;
 var answer = "";
-async function fetchJson() {
+async function fetchJson(qnum) {
 	const url = "https://raw.githubusercontent.com/jpb896/MaterialLearn/refs/heads/main/questions.json";
 // Source - https://stackoverflow.com/a
 // Posted by Bergi, modified by community. See post 'Timeline' for change history
@@ -38,12 +39,12 @@ async function fetchJson() {
 	const response = await fetch(url);
 	const data = await response.json();
 	console.log(response.status, data);
-	document.getElementById("qnum").innerHTML = "Question " + data.questions[0].qnum;
-	document.getElementById("question").innerHTML = data.questions[0].question;
-	answer = data.questions[0].answer;
+	document.getElementById("qnum").innerHTML = "Question " + data.questions[qnum].qnum;
+	document.getElementById("question").innerHTML = data.questions[qnum].question;
+	answer = data.questions[qnum].answer;
 }
 
-fetchJson();
+fetchJson(question);
 const sb = document.querySelector(".example-snackbar");
 const sb2 = document.querySelector(".example-snackbar2");
 const textfield = document.querySelector(".textfield");
@@ -60,7 +61,12 @@ sb.open = true;
 }, 2000);
 }
 }
+function next() {
+    question = question + 1;
+    fetchJson(question);
+}
   openButton.addEventListener("click", () => mark());
+nextButton.addEventListener("click", () => next());
 </script>
   </body>
 </html>

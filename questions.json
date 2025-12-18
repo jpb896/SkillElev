@@ -4,6 +4,11 @@
 		"qnum": 1,
         "question": "Input 'hello world!'",
         "answer": "hello world!"
+      },
+      {
+		"qnum": 2,
+        "question": "State the full form of the abbreviation 'CPU'",
+        "answer": "Central Processing Unit"
       }
     ]
 }

@@ -58,7 +58,7 @@ const textfield = document.querySelector(".textfield");
   const openButton = sb.nextElementSibling;
 const nextButton = openButton.nextElementSibling;
 function mark() {
-if (answer == textfield.value) {
+if (answer.toLowerCase() == textfield.value.toLowerCase()) {
     sb.open = true;
     nextButton.disabled = false;
 } else {

@@ -55,6 +55,7 @@ fetchJson(question);
 const sb = document.querySelector(".example-snackbar");
 const sb2 = document.querySelector(".example-snackbar2");
 const textfield = document.querySelector(".textfield");
+const backButton = textfield.nextElementSibling;
   const openButton = sb.nextElementSibling;
 const nextButton = openButton.nextElementSibling;
 function mark() {
@@ -68,12 +69,19 @@ sb.open = true;
 }, 2000);
 }
 }
+function back() {
+    question = question - 1;
+    textfield.value = "";
+    nextButton.disabled = true;
+    fetchJson(question);
+}
 function next() {
     question = question + 1;
     textfield.value = "";
     nextButton.disabled = true;
     fetchJson(question);
 }
+backButton.addEventListener("click", () => back());
   openButton.addEventListener("click", () => mark());
 nextButton.addEventListener("click", () => next());
 </script>

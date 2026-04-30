@@ -37,6 +37,15 @@ Answer incorrect. Please try again!</mdui-snackbar>
 <script type="module">
 var question = 0;
 var answer = "";
+var maxquestions = 2;
+
+const sb = document.querySelector(".example-snackbar");
+const sb2 = document.querySelector(".example-snackbar2");
+const textfield = document.querySelector(".textfield");
+const backButton = textfield.nextElementSibling;
+const openButton = sb.nextElementSibling;
+const nextButton = openButton.nextElementSibling;
+
 async function fetchJson(qnum) {
 	const url = "https://raw.githubusercontent.com/jpb896/SkillElev/refs/heads/main/questions.json";
 // Source - https://stackoverflow.com/a
@@ -49,14 +58,8 @@ async function fetchJson(qnum) {
 	document.getElementById("question").innerHTML = data.questions[qnum].question;
 	answer = data.questions[qnum].answer;
 }
-
 fetchJson(question);
-const sb = document.querySelector(".example-snackbar");
-const sb2 = document.querySelector(".example-snackbar2");
-const textfield = document.querySelector(".textfield");
-const backButton = textfield.nextElementSibling;
-const openButton = sb.nextElementSibling;
-const nextButton = openButton.nextElementSibling;
+backButton.disabled = true;
 function mark() {
 if (answer.toLowerCase() == textfield.value.toLowerCase()) {
     sb.open = true;
@@ -72,13 +75,24 @@ function back() {
     question = question - 1;
     textfield.value = "";
     nextButton.disabled = true;
+    if (question == 0) {
+        backButton.disabled = true;
+}
     fetchJson(question);
 }
 function next() {
+if (question != 1) {
     question = question + 1;
     textfield.value = "";
     nextButton.disabled = true;
+    backButton.disabled = false;
     fetchJson(question);
+} else {
+    textfield.value = "";
+    document.getElementById("qnum").innerHTML = "Question set complete";
+    document.getElementById("question").innerHTML = "Well done!";
+    nextButton.disabled = true;
+}
 }
 backButton.addEventListener("click", () => back());
 openButton.addEventListener("click", () => mark());

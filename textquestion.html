@@ -42,7 +42,6 @@ async function fetchJson(qnum) {
 // Source - https://stackoverflow.com/a
 // Posted by Bergi, modified by community. See post 'Timeline' for change history
 // Retrieved 2025-11-20, License - CC BY-SA 4.0
-
 	const response = await fetch(url);
 	const data = await response.json();
 	console.log(response.status, data);
@@ -56,7 +55,7 @@ const sb = document.querySelector(".example-snackbar");
 const sb2 = document.querySelector(".example-snackbar2");
 const textfield = document.querySelector(".textfield");
 const backButton = textfield.nextElementSibling;
-  const openButton = sb.nextElementSibling;
+const openButton = sb.nextElementSibling;
 const nextButton = openButton.nextElementSibling;
 function mark() {
 if (answer.toLowerCase() == textfield.value.toLowerCase()) {
@@ -82,7 +81,7 @@ function next() {
     fetchJson(question);
 }
 backButton.addEventListener("click", () => back());
-  openButton.addEventListener("click", () => mark());
+openButton.addEventListener("click", () => mark());
 nextButton.addEventListener("click", () => next());
 </script>
   </body>
